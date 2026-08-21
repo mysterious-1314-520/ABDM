@@ -15,18 +15,20 @@ fun PrimaryMainActionButton(
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
-    val backgroundColor = Brush.horizontalGradient(
-        myColors.primaryGradientColors.map {
-            it / 30
-        }
+    val backgroundColor = Brush.linearGradient(
+        listOf(myColors.primaryVariant, myColors.primary)
     )
-    val borderColor = Brush.horizontalGradient(
-        myColors.primaryGradientColors
+    val disabledBackgroundColor = Brush.linearGradient(
+        listOf(
+            myColors.primaryVariant.copy(alpha = 0.5f),
+            myColors.primary.copy(alpha = 0.5f)
+        )
     )
-    val disabledBorderColor = Brush.horizontalGradient(
-        myColors.primaryGradientColors.map {
-            it / 50
-        }
+    val borderColor = Brush.linearGradient(
+        listOf(myColors.primary, myColors.primaryVariant)
+    )
+    val disabledBorderColor = Brush.linearGradient(
+        listOf(myColors.primary.copy(alpha = 0.4f), myColors.primaryVariant.copy(alpha = 0.4f))
     )
     ActionButton(
         text = text,
@@ -35,7 +37,7 @@ fun PrimaryMainActionButton(
         onClick = onClick,
         onLongClick = onLongClick,
         backgroundColor = backgroundColor,
-        disabledBackgroundColor = backgroundColor,
+        disabledBackgroundColor = disabledBackgroundColor,
         borderColor = borderColor,
         disabledBorderColor = disabledBorderColor,
     )

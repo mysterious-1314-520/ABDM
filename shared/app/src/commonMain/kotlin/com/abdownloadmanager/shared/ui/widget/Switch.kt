@@ -8,7 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.BiasAlignment
@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
@@ -28,18 +27,16 @@ fun Switch(
     modifier: Modifier = Modifier.width(42.dp).height(24.dp),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
+    val trackShape = RoundedCornerShape(12.dp)
     Box(
         modifier
-            .clip(CircleShape)
+            .clip(trackShape)
             .ifThen(!enabled) {
                 alpha(0.5f)
             }
             .background(
-                if (checked) {
-                    myColors.primaryGradient
-                }else {
-                    Brush.linearGradient(listOf(Color.Gray,Color.Gray))
-                }
+                if (checked) myColors.primary else myColors.onSurface / 0.3f,
+                shape = trackShape
             )
             .toggleable(
                 value = checked,
@@ -64,8 +61,8 @@ fun Switch(
                         0f,
                     )
                 )
-                .clip(CircleShape)
-                .background(myColors.onPrimaryGradient / animateFloatAsState(if (checked) 1f else 0.5f).value)
+                .clip(trackShape)
+                .background(myColors.onPrimaryGradient / animateFloatAsState(if (checked) 1f else 0.4f).value)
         )
     }
 }

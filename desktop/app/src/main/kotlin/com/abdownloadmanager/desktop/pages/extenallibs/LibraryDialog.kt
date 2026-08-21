@@ -16,7 +16,6 @@ import com.abdownloadmanager.shared.ui.widget.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -24,6 +23,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.abdownloadmanager.resources.Res
 import com.abdownloadmanager.shared.util.ui.theme.myShapes
+import androidx.compose.ui.draw.shadow
 import com.mikepenz.aboutlibraries.entity.Developer
 import com.mikepenz.aboutlibraries.entity.Library
 import com.mikepenz.aboutlibraries.entity.License
@@ -47,15 +47,9 @@ fun LibraryDialog(
             Column(
                 Modifier
                     .clip(shape)
-                    .border(2.dp, myColors.onBackground / 10, shape)
-                    .background(
-                        Brush.linearGradient(
-                            listOf(
-                                myColors.surface,
-                                myColors.background,
-                            )
-                        )
-                    )
+                    .shadow(8.dp, shape)
+                    .border(1.dp, myColors.softBorderColor, shape)
+                    .background(myColors.surface)
                     .padding(16.dp)
             ) {
                 Column(

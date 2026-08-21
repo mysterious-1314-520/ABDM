@@ -261,7 +261,7 @@ fun CategoryName(
             text = name,
             onTextChange = onNameChanged,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = "Something...",
+            placeholder = myStringResource(Res.string.something),
         )
     }
 }

@@ -357,7 +357,11 @@ fun AddressBar(
                     } else {
                         MyIcons.refresh
                     },
-                    contentDescription = Res.string.next.asStringSource()
+contentDescription = if (webViewState.isLoading) {
+                        Res.string.cancel.asStringSource()
+                    } else {
+                        Res.string.refresh.asStringSource()
+                    }
                 ) {
                     if (webViewState.isLoading) {
                         navigator?.stopLoading()
@@ -573,7 +577,7 @@ fun AddressField(
                 editingText = it
             },
             interactionSource = textFieldInteractionSource,
-            placeholder = "URL",
+            placeholder = myStringResource(Res.string.url),
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(fr),

@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,24 +37,29 @@ fun ActionButton(
     onLongClick: (() -> Unit)? = null,
     backgroundColor: Brush = SolidColor(myColors.surface),
     disabledBackgroundColor: Brush = SolidColor(myColors.surface / 0.5f),
-    borderColor: Brush = SolidColor(myColors.onBackground / 10),
+    borderColor: Brush = SolidColor(myColors.softBorderColor),
     focusedBorderColor: Brush = SolidColor(myColors.focusedBorderColor),
     disabledBorderColor: Brush = SolidColor(myColors.onBackground / 10),
     contentColor: Color = LocalContentColor.current,
-    contentPadding: PaddingValues = PaddingValues(vertical = 6.dp, horizontal = 24.dp),
+    contentPadding: PaddingValues = PaddingValues(vertical = 6.dp, horizontal = mySpacings.largeSpace),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     start: (@Composable RowScope.() -> Unit)? = null,
     end: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val isFocused by interactionSource.collectIsFocusedAsState()
+    val isHovered by interactionSource.collectIsHoveredAsState()
     val shape = myShapes.defaultRounded
-    val borderColor = if (isFocused) focusedBorderColor else borderColor
+    val effectiveBorder = if (isFocused) focusedBorderColor else borderColor
+    val effectiveBackground = if (enabled) backgroundColor else disabledBackgroundColor
+    val hoverOverlay = if (enabled && isHovered) myColors.hoverBackground else Color.Transparent
+    val shadowColor = myColors.cardShadowColor
     Row(
         modifier
             .heightIn(mySpacings.thumbSize)
-            .border(1.dp, if (enabled) borderColor else disabledBorderColor, shape)
+            .border(1.dp, if (enabled) effectiveBorder else disabledBorderColor, shape)
             .clip(shape)
-            .background(if (enabled) backgroundColor else disabledBackgroundColor)
+            .background(effectiveBackground)
+            .background(hoverOverlay)
             .combinedClickable(
                 enabled = enabled,
                 interactionSource = interactionSource,

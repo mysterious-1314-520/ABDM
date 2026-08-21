@@ -65,8 +65,13 @@ private val desktopSpacings = MySpacings(
 )
 
 val desktopShapes = MyShapes(
-    defaultRounded = RoundedCornerShape(6.dp)
+    defaultRounded = RoundedCornerShape(16.dp)
 )
+
+@Composable
+actual fun myPlatformShapes(): MyShapes {
+    return desktopShapes
+}
 
 @Composable
 actual fun myPlatformTextSizes(): TextSizes {

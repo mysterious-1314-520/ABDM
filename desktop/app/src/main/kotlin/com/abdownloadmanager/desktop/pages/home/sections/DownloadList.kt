@@ -14,6 +14,7 @@ import ir.amirab.util.compose.action.MenuItem
 import androidx.compose.foundation.*
 import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.*
@@ -262,16 +263,21 @@ fun DownloadList(
                                 )
                                 .let {
                                     if (isSelected) {
-                                        val selectionColor = myColors.onBackground
+                                        val selectionColor = myColors.primary
                                         it
                                             .border(
                                                 1.dp,
-                                                myColors.selectionGradient(0.10f, 0.05f, selectionColor),
+                                                myColors.selectionGradient(0.16f, 0.08f, selectionColor),
                                                 shape
                                             )
-                                            .background(myColors.selectionGradient(0.15f, 0.03f, selectionColor))
+                                            .background(myColors.selectionGradient(0.18f, 0.05f, selectionColor))
                                     } else {
-                                        it.border(1.dp, Color.Transparent)
+                                        val isHovered by itemInteractionSource.collectIsHoveredAsState()
+                                        it
+                                            .border(1.dp, Color.Transparent)
+                                            .background(
+                                                if (isHovered) myColors.hoverBackground else Color.Transparent
+                                            )
                                     }
                                 }
                                 .padding(vertical = 6.dp, horizontal = itemHorizontalPadding)

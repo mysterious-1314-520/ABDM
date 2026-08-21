@@ -1,6 +1,7 @@
 package ir.amirab.downloader.destination
 
 import ir.amirab.downloader.anntation.HeavyCall
+import ir.amirab.downloader.downloaditem.IDownloadItem
 import ir.amirab.downloader.part.DownloadPart
 import ir.amirab.downloader.utils.EmptyFileCreator
 import ir.amirab.util.tryAtomicMove
@@ -138,8 +139,13 @@ class SimpleDownloadDestination(
     override suspend fun isDownloadedPartsIsValid(): Boolean {
         val targetFile = fileToWrite
         val fileExists = targetFile.exists()
+        if (!fileExists) return false
+        // When outputSize is unknown (e.g. server didn't report Content-Length,
+        // or download is non-strict/webpage), we can't validate by file size.
+        // Only check existence to avoid falsely resetting valid partial downloads.
+        if (outputSize == IDownloadItem.LENGTH_UNKNOWN) return true
         val fileEqualToContentSize = targetFile.length() == outputSize
-        return fileExists && fileEqualToContentSize
+        return fileEqualToContentSize
     }
 
     override fun canGetFileWriter(): Boolean {

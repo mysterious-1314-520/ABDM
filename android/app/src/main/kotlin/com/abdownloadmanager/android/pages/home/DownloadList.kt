@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import com.abdownloadmanager.resources.Res
 import com.abdownloadmanager.shared.ui.widget.Text
 import com.abdownloadmanager.shared.util.FileIconProvider
@@ -114,7 +115,7 @@ fun DownloadList(
         if (downloadList.isEmpty()) {
             Box(
                 Modifier
-                    .padding()
+                    .padding(16.dp)
                     .fillMaxSize()
             ) {
                 WithContentAlpha(0.75f) {

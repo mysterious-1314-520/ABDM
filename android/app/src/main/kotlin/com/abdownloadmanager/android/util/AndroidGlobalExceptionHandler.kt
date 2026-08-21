@@ -9,7 +9,9 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.abdownloadmanager.android.R
+import com.abdownloadmanager.resources.Res
 import com.abdownloadmanager.android.pages.crashreport.CrashReportActivity
+import ir.amirab.util.compose.asStringSource
 import kotlin.system.exitProcess
 
 class AndroidGlobalExceptionHandler(
@@ -78,8 +80,8 @@ class AndroidGlobalExceptionHandler(
             val notification = NotificationCompat
                 .Builder(context, AndroidConstants.NOTIFICATION_CRASH_REPORT_CHANEL_ID)
                 .setSmallIcon(R.drawable.ic_monochrome)
-                .setContentTitle("Application crashed!")
-                .setSubText("Click to show info")
+                .setContentTitle(Res.string.crash_notification_title.asStringSource().getString())
+                .setSubText(Res.string.click_to_show_info.asStringSource().getString())
                 .setGroup("Crash Report")
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setAutoCancel(true)

@@ -361,8 +361,8 @@ private data object FileChecksumTableCellRenderers {
     @Composable
     private fun ShimmerEffect(
         modifier: Modifier = Modifier,
-        centerColor: Color = Color.Gray,
-        surroundingColor: Color = Color.Gray,
+        centerColor: Color = myColors.onBackground / 0.4f,
+        surroundingColor: Color = myColors.onBackground / 0.1f,
     ) {
         val transition = rememberInfiniteTransition()
         val translateAnim = transition.animateFloat(

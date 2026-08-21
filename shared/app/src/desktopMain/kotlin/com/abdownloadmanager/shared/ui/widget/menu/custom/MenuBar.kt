@@ -45,8 +45,8 @@ fun MenuBar(
                         .clickable {
                             openedItem = subMenu
                         }
-                        .ifThen(isSelected) {
-                            background(myColors.surface)
+                        .ifThen(isSelected || isHovered) {
+                            background(myColors.selectedBackground)
                         }
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                         .wrapContentHeight(Alignment.CenterVertically)

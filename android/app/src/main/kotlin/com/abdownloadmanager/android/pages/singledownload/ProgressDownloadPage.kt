@@ -92,7 +92,6 @@ fun ProgressDownloadPage(
                 Box(
                     Modifier
                         .animateContentSize()
-//                        .height(150.dp)
                         .verticalScroll(scrollState)
                 ) {
                     when (selectedTab) {
@@ -235,12 +234,11 @@ private fun RenderProgressBar(itemState: IDownloadItemState) {
             myColors.errorGradient
         }
 
-        DownloadJobStatus.IDLE -> myColors.warningGradient
+        is DownloadJobStatus.IDLE -> myColors.warningGradient
         is DownloadJobStatus.Retrying -> myColors.errorGradient
-        DownloadJobStatus.Finished -> myColors.successGradient
         is DownloadJobStatus.PreparingFile -> myColors.infoGradient
-        DownloadJobStatus.Resuming,
-        DownloadJobStatus.Downloading,
+        is DownloadJobStatus.Resuming,
+        is DownloadJobStatus.Downloading,
             -> myColors.primaryGradient
     }
 
@@ -378,7 +376,7 @@ private fun RenderPartInfo(
                             .clickable { setOnlyActiveParts(!onlyActiveParts) },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Only Actives")
+                        Text(myStringResource(Res.string.only_active))
                         Spacer(Modifier.width(4.dp))
                         CheckBox(onlyActiveParts, { setOnlyActiveParts(it) })
                     }
@@ -581,7 +579,7 @@ private fun SingleDownloadPageButton(
                 }
             }
         },
-        contentPadding = PaddingValues(vertical = 6.dp, horizontal = 12.dp),
+        contentPadding = PaddingValues(vertical = 6.dp, horizontal = mySpacings.largeSpace),
         contentColor = color,
         onClick = onClick,
     )

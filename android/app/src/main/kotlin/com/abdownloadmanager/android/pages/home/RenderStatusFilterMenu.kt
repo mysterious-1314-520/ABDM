@@ -63,7 +63,7 @@ fun RenderStatusFilterMenu(
                 Categories(component, Modifier)
                 Spacer(
                     Modifier
-                        .padding(4.dp)
+                        .padding(mySpacings.smallSpace)
                         .height(1.dp)
                         .fillMaxWidth()
                         .background(myColors.onSurface / 0.1f)

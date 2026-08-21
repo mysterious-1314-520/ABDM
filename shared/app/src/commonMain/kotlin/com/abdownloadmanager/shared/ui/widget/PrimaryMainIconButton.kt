@@ -18,18 +18,14 @@ fun PrimaryMainIconButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    val backgroundColor = Brush.horizontalGradient(
-        myColors.primaryGradientColors.map {
-            it / 30
-        }
+    val backgroundColor = Brush.linearGradient(
+        listOf(myColors.primaryVariant, myColors.primary)
     )
-    val borderColor = Brush.horizontalGradient(
-        myColors.primaryGradientColors
+    val borderColor = Brush.linearGradient(
+        listOf(myColors.primary, myColors.primaryVariant)
     )
-    val disabledBorderColor = Brush.horizontalGradient(
-        myColors.primaryGradientColors.map {
-            it / 50
-        }
+    val disabledBorderColor = Brush.linearGradient(
+        listOf(myColors.primary.copy(alpha = 0.4f), myColors.primaryVariant.copy(alpha = 0.4f))
     )
     IconActionButtonWithBrush(
         icon = icon,

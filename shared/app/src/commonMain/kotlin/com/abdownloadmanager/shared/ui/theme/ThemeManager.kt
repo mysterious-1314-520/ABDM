@@ -30,7 +30,7 @@ class ThemeManager(
         val systemThemeInfo = ThemeInfo(
             id = "system",
             name = Res.string.system.asStringSource(),
-            color = Color.Gray,
+            color = Color(0xFF8B8178),
         )
     }
 

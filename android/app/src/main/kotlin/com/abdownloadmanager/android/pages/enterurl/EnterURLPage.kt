@@ -165,7 +165,7 @@ private fun DownloaderSelectionSection(
                                         component.selectDownloader(it)
                                         isSelecting = false
                                     }
-                                    .padding(vertical = 8.dp, horizontal = 16.dp)
+                                    .padding(vertical = mySpacings.mediumSpace, horizontal = mySpacings.largeSpace)
                             )
                         }
                     }

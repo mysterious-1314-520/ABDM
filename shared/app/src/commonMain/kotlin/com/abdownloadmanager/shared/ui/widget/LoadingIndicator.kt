@@ -1,5 +1,6 @@
 package com.abdownloadmanager.shared.ui.widget
 
+import com.abdownloadmanager.shared.util.div
 import com.abdownloadmanager.shared.util.ui.myColors
 import androidx.annotation.FloatRange
 import androidx.compose.animation.core.*
@@ -84,6 +85,55 @@ fun LoadingIndicatorWithBrush(
         color = brush,
     )
 }
+@Composable
+fun LoadingSpinner(
+    modifier: Modifier,
+    color: Color = myColors.primary,
+    trackColor: Color = myColors.onSurface / 0.12f,
+    strokeWidth: Dp = 4.dp,
+) {
+    val transition = rememberInfiniteTransition()
+
+    val rotation by transition.animateValue(
+        0,
+        360,
+        Int.VectorConverter,
+        infiniteRepeatable(
+            animation = tween(
+                durationMillis = 1000,
+                easing = LinearEasing
+            )
+        )
+    )
+
+    val stroke = with(LocalDensity.current) {
+        Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round)
+    }
+
+    Canvas(
+        modifier
+            .progressSemantics()
+            .padding(strokeWidth / 2)
+    ) {
+        // Full circle track
+        drawArc(
+            SolidColor(trackColor),
+            startAngle = 0f,
+            sweepAngle = 360f,
+            useCenter = false,
+            style = stroke
+        )
+        // Rotating spinner arc (270 degrees)
+        drawArc(
+            SolidColor(color),
+            startAngle = rotation.toFloat() - 90f,
+            sweepAngle = 270f,
+            useCenter = false,
+            style = stroke
+        )
+    }
+}
+
 @Composable
 fun IndicatorCanvas(
     modifier: Modifier,

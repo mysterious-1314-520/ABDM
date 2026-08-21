@@ -132,7 +132,7 @@ fun IconActionButtonWithBrush(
                         role = Role.Button,
                         onClick = onClick,
                     )
-                    .padding(6.dp),
+                    .padding(mySpacings.mediumSpace),
                 contentAlignment = Alignment.Center,
             ) {
                 MyIcon(

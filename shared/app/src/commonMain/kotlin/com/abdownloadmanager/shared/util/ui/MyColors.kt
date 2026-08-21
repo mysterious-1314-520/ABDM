@@ -6,9 +6,7 @@ import com.abdownloadmanager.shared.util.div
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.updateTransition
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -68,14 +66,43 @@ data class MyColors(
     }
 
     val menuGradientBackground = surface
-    val menuBorderColor = onSurface / 0.1f
+    val menuBorderColor = onSurface / 0.12f
     val onMenuColor = onSurface
 
-    val primaryGradientColors = listOf(primary, secondary)
+    val primaryGradientColors = listOf(primaryVariant, primary)
     val primaryGradient by lazy {
         Brush.linearGradient(primaryGradientColors)
     }
     val onPrimaryGradient = Color.White
+
+    // Warm background gradients
+    val warmBackgroundGradient: Brush by lazy {
+        Brush.linearGradient(
+            listOf(background, background.darker(0.08f))
+        )
+    }
+    val warmCardGradient: Brush by lazy {
+        Brush.linearGradient(
+            listOf(surface, surface.darker(0.04f))
+        )
+    }
+
+    // Warm-flavored derived colors
+    val hoverBackground: Color by lazy { onSurface / 0.055f }
+    val selectedBackground: Color by lazy { primary / 0.16f }
+    val selectedTextColor: Color by lazy { primary }
+    val softBorderColor: Color by lazy { onSurface / 0.10f }
+    val subtleHighLight: Color by lazy { if (isLight) Color.White.copy(alpha = 0.6f) else onSurface / 0.06f }
+
+    // Glassmorphism surfaces
+    val glassBackground: Color by lazy { surface.copy(alpha = 0.72f) }
+    val glassBorder: Color by lazy { onSurface / 0.08f }
+    val glassShadow: Color by lazy { Color.Black.copy(alpha = 0.12f) }
+
+    // Warm accent layers
+    val warmSurfaceElevated: Color by lazy { surface.copy(alpha = 0.85f) }
+    val dividerColor: Color by lazy { onSurface / 0.08f }
+    val cardShadowColor: Color by lazy { Color.Black.copy(alpha = 0.18f) }
 
     fun selectionGradient(
         startAlpha: Float = 1f, endAlpha: Float = 0f,
@@ -107,7 +134,7 @@ private object AnimateMyColors {
     @Composable
     fun animatedColors(
         toBeAnimated: MyColors,
-        spec: FiniteAnimationSpec<Color> = tween(500),
+        spec: FiniteAnimationSpec<Color> = tween(300),
     ): MyColors {
         val primary by animated(toBeAnimated.primary, spec)
         val primaryVariant by animated(toBeAnimated.primaryVariant, spec)
@@ -166,78 +193,17 @@ private object AnimateMyColors {
     @Composable
     private fun animated(
         color: Color,
-        animationSpec: AnimationSpec<Color> = tween(500),
+        animationSpec: AnimationSpec<Color> = tween(300),
     ): State<Color> {
         return animateColorAsState(color, animationSpec = animationSpec)
     }
 }
 
 // it seems this method is more laggy! even though it uses single transition!
-private object AnimateMyColorsWithSingleTransition {
-    @Composable
-    fun animatedColors(
-        toBeAnimated: MyColors,
-        spec: FiniteAnimationSpec<Color> = tween(500)
-    ): MyColors {
-        val spec: @Composable Transition.Segment<MyColors>.() -> FiniteAnimationSpec<Color> = { spec }
-        val transition = updateTransition(toBeAnimated, "animateMyColors")
-
-        val primary by transition.animateColor(spec, "primary") { it.primary }
-        val primaryVariant by transition.animateColor(spec, "primaryVariant") { it.primaryVariant }
-        val onPrimary by transition.animateColor(spec, "onPrimary") { it.onPrimary }
-
-        val secondary by transition.animateColor(spec, "secondary") { it.secondary }
-        val secondaryVariant by transition.animateColor(spec, "secondaryVariant") { it.secondaryVariant }
-        val onSecondary by transition.animateColor(spec, "onSecondary") { it.onSecondary }
-
-        val background by transition.animateColor(spec, "background") { it.background }
-        val onBackground by transition.animateColor(spec, "onBackground") { it.onBackground }
-
-        val surface by transition.animateColor(spec, "surface") { it.surface }
-        val onSurface by transition.animateColor(spec, "onSurface") { it.onSurface }
-
-        val success by transition.animateColor(spec, "success") { it.success }
-        val onSuccess by transition.animateColor(spec, "onSuccess") { it.onSuccess }
-
-        val error by transition.animateColor(spec, "error") { it.error }
-        val onError by transition.animateColor(spec, "onError") { it.onError }
-
-        val warning by transition.animateColor(spec, "warning") { it.warning }
-        val onWarning by transition.animateColor(spec, "onWarning") { it.onWarning }
-
-        val info by transition.animateColor(spec, "info") { it.info }
-        val onInfo by transition.animateColor(spec, "onInfo") { it.onInfo }
-
-        return MyColors(
-            primary = primary,
-            primaryVariant = primaryVariant,
-            onPrimary = onPrimary,
-            secondary = secondary,
-            secondaryVariant = secondaryVariant,
-            onSecondary = onSecondary,
-            background = background,
-            onBackground = onBackground,
-            onSurface = onSurface,
-            surface = surface,
-            error = error,
-            onError = onError,
-            success = success,
-            onSuccess = onSuccess,
-            warning = warning,
-            onWarning = onWarning,
-            info = info,
-            onInfo = onInfo,
-            isLight = toBeAnimated.isLight,
-            name = toBeAnimated.name,
-            id = toBeAnimated.id,
-        )
-    }
-}
-
 @Composable
 fun animatedColors(
     toBeAnimated: MyColors,
-    spec: FiniteAnimationSpec<Color> = tween(500),
+    spec: FiniteAnimationSpec<Color> = tween(300),
 ): MyColors {
     return AnimateMyColors.animatedColors(
         toBeAnimated = toBeAnimated,

@@ -104,8 +104,7 @@ fun ShowNotification(
 fun NotificationArea(
     modifier: Modifier
 ) {
-    val notificationManager = useNotification()
-//    val list = notificationManager.activeNotificationList
+val notificationManager = useNotification()
     val activeNotificationList by notificationManager.activeNotificationList.collectAsState()
     val notificationListToShow by remember {
         derivedStateOf {
@@ -282,48 +281,3 @@ class NotificationManager {
         }
     }
 }
-
-/*
-fun main() {
-    application {
-        ABDownloaderTheme("dark") {
-            ProvideNotificationManager {
-                CustomWindow(
-                    rememberWindowState(
-                        size = DpSize(400.dp, 400.dp)
-                    ),
-                    onCloseRequest = this::exitApplication,
-                ) {
-                    val useNotification = useNotification()
-                    LaunchedEffect(Unit) {
-                        delay(1000)
-                        launch {
-                            useNotification.showNotification(
-                                title = "A title",
-                                description = "A brief description",
-                                delay = 5000,
-                            )
-                        }
-                        delay(1000)
-                        launch {
-                            useNotification.showNotification(
-                                title = "A second title",
-                                description = "A brief description",
-                                delay = 5000,
-                            )
-                        }
-                    }
-
-                    Box(Modifier.fillMaxSize()) {
-                        NotificationArea(
-                            Modifier
-                                .width(200.dp)
-                                .padding(8.dp)
-                                .align(Alignment.BottomEnd)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}*/

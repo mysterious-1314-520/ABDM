@@ -27,6 +27,15 @@ data class MyShapes(
         bottomEnd = ZeroCornerSize,
     )
     val dialog = defaultRounded
+    val cardShape = defaultRounded
+    val buttonShape = RoundedCornerShape(100.dp)
+    val pillShape = RoundedCornerShape(100.dp)
+    val inputShape = defaultRounded.copy(
+        bottomStart = ZeroCornerSize,
+        bottomEnd = ZeroCornerSize,
+        topStart = ZeroCornerSize,
+        topEnd = ZeroCornerSize,
+    )
     fun createSheetWithCustomEdges(
         topStart: Boolean,
         bottomStart: Boolean,

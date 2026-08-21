@@ -315,7 +315,7 @@ fun DirectoryPicker(
                     text = params.editingValue,
                     onTextChange = params.setEditingValue,
                     modifier = params.modifier,
-                    placeholder = "New Folder",
+                    placeholder = myStringResource(Res.string.new_folder),
                     keyboardActions = params.keyboardActions,
                 )
             }

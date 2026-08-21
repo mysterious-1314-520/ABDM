@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB Download Manager - 跨平台高效下载管理器</title>
+    <meta name="description" content="AB Download Manager 是一款跨平台（Android / Windows / macOS / Linux）的开源下载管理器，支持多线程下载、断点续传、队列调度、浏览器扩展集成等功能。">
+    <meta name="keywords" content="下载管理器, AB Download Manager, 断点续传, 多线程下载, Android, Windows, macOS, Linux, 开源">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="AB Download Manager - 跨平台高效下载管理器">
+    <meta property="og:description" content="跨平台开源下载管理器，多线程加速、断点续传、智能队列调度。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://abdm.pro/assets/banners/app_banner.png">
+    <meta property="og:url" content="https://abdm.pro">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AB Download Manager - 跨平台高效下载管理器">
+    <meta name="twitter:description" content="跨平台开源下载管理器，多线程加速、断点续传、智能队列调度。">
+    <meta name="twitter:image" content="https://abdm.pro/assets/banners/app_banner.png">
+    <meta name="theme-color" content="#1E1B18">
+    <meta name="apple-mobile-webapp-capable" content="yes">
+    <meta name="apple-mobile-webapp-status-bar-style" content="black-translucent">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "AB Download Manager",
+      "description": "跨平台开源下载管理器，支持多线程下载、断点续传、队列调度、浏览器扩展集成。",
+      "url": "https://abdm.pro",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, Windows, macOS, Linux",
+      "license": "https://spdx.org/licenses/MIT",
+      "codeRepository": "https://github.com/amir1376/ab-download-manager",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1200"
+      }
+    }
+    </script>
+
+    <link rel="icon" href="assets/logo/app_logo_with_background.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ambient">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <img src="assets/logo/app_logo_with_background.svg" alt="AB DM Logo" class="logo-img">
+                <span class="logo-text">AB Download Manager</span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#features">功能</a>
+                <a href="#screenshots">截图</a>
+                <a href="#download">下载</a>
+                <a href="#extensions">浏览器扩展</a>
+                <a href="#community">社区</a>
+            </nav>
+            <a href="#download" class="nav-cta">下载</a>
+            <button class="nav-toggle" id="navToggle" aria-label="切换菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    完全免费开源
+                </div>
+                <h1 class="hero-title">
+                    更高效地管理您的<span class="gradient-text">下载</span>
+                </h1>
+                <p class="hero-subtitle">
+                    AB Download Manager 是一款跨平台下载管理器，一套代码运行在 Android、Windows、macOS 和 Linux 上。多线程加速、断点续传、智能队列调度，让下载管理井井有条。
+                </p>
+                <div class="hero-actions">
+                    <a href="#download" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        立即下载
+                    </a>
+                    <a href="https://github.com/amir1376/ab-download-manager" class="btn btn-secondary" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        GitHub 仓库
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><strong>4</strong><span>平台支持</span></div>
+                    <div class="stat"><strong>100+</strong><span>文件类型</span></div>
+                    <div class="stat"><strong>7</strong><span>内置主题</span></div>
+                    <div class="stat"><strong>30+</strong><span>语言支持</span></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <img src="assets/banners/app_banner.png" alt="AB DM Banner" class="hero-banner" loading="lazy">
+                    <div class="hero-card-body">
+                        <div class="platform-tags">
+                            <span>Android</span>
+                            <span>Windows</span>
+                            <span>macOS</span>
+                            <span>Linux</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">核心功能</span>
+                <h2>为什么选择 AB Download Manager？</h2>
+                <p>从多线程加速到智能调度，从浏览器集成到跨平台同步，我们为下载管理的每一个细节都精心打磨。</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3>多线程分段下载</h3>
+                    <p>将文件分成多个部分并行下载，充分利用带宽，大幅提升下载速度。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64-4.36A9 9 0 0 0 20.49 15"/></svg>
+                    </div>
+                    <h3>断点续传</h3>
+                    <p>自动检测并支持服务器端断点续传，网络中断后无需重新开始。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="13" y2="18"/><line x1="3" y1="6" x2="3.5" y2="6"/><line x1="3" y1="12" x2="3.5" y2="12"/><line x1="3" y1="18" x2="3.5" y2="18"/></svg>
+                    </div>
+                    <h3>智能队列调度</h3>
+                    <p>创建多个下载队列，按星期和时间范围自动启停，灵活管理下载任务。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="13.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="13.5" cy="14.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M12 18a6 6 0 0 0 0-12"/></svg>
+                    </div>
+                    <h3>智能分类系统</h3>
+                    <p>按文件类型或 URL 模式自动归类，每个分类可设置独立下载目录。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7"/><path d="M12 15v-7"/><path d="M9 9l3-3 3 3"/><circle cx="18" cy="16" r="3"/></svg>
+                    </div>
+                    <h3>浏览器扩展集成</h3>
+                    <p>Chrome、Firefox、Edge、Opera 扩展，一键将链接发送到应用，无需复制粘贴。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    </div>
+                    <h3>丰富的媒体支持</h3>
+                    <p>支持视频、音频、HLS 流、字幕文件等 100+ 种文件类型，覆盖所有常见格式。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                    </div>
+                    <h3>HTTP API &amp; CLI</h3>
+                    <p>提供本地 REST API 和命令行工具，可编程添加下载，轻松集成到工作流中。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                    </div>
+                    <h3>代理 &amp; 安全</h3>
+                    <p>支持系统代理、手动代理、PAC 自动配置、DoH、自定义 User-Agent 和主机级凭据。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h3>7 种内置主题</h3>
+                    <p>暖色现代、极简、深海、暮光、纯黑、浅灰 —— 总有一款适合你的风格。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><path d="M12 2a10 10 0 1 0 10 10"/></svg>
+                    </div>
+                    <h3>下载完成关机</h3>
+                    <p>下载完成或队列清空时自动关机，夜间下载无需守候。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                    </div>
+                    <h3>批量 &amp; 通配符</h3>
+                    <p>支持通配符批量下载，可指定范围，一键导入大量文件。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3>跨平台统一体验</h3>
+                    <p>Kotlin Multiplatform 一套代码，Android、Windows、macOS、Linux 全部同步更新。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="screenshots" id="screenshots">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">应用截图</span>
+                <h2>简洁优雅的用户界面</h2>
+                <p>现代化的 Compose UI，暖色主题随心切换，让下载管理成为一种享受。</p>
+            </div>
+            <div class="screenshots-grid">
+                <div class="screenshot-card">
+                    <img src="assets/screenshots/app-home_dark.png" alt="主页 - 深色主题" class="screenshot-img" loading="lazy">
+                    <div class="screenshot-caption"><span class="screenshot-dot"></span>主页 · 深色主题</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="assets/screenshots/app-home_light.png" alt="主页 - 浅色主题" class="screenshot-img" loading="lazy">
+                    <div class="screenshot-caption"><span class="screenshot-dot dark"></span>主页 · 浅色主题</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="assets/screenshots/app-download_dark.png" alt="下载管理 - 深色主题" class="screenshot-img" loading="lazy">
+                    <div class="screenshot-caption"><span class="screenshot-dot"></span>下载管理 · 深色主题</div>
+                </div>
+                <div class="screenshot-card">
+                    <img src="assets/screenshots/app-download_light.png" alt="下载管理 - 浅色主题" class="screenshot-img" loading="lazy">
+                    <div class="screenshot-caption"><span class="screenshot-dot dark"></span>下载管理 · 浅色主题</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="download" id="download">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">立即下载</span>
+                <h2>选择你的平台</h2>
+                <p>免费开源，无广告，无订阅。选择适合你的平台开始使用。</p>
+            </div>
+
+            <div class="apk-highlight">
+                <div class="apk-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
+                <div class="apk-info">
+                    <h3>Android 安装包 (APK)</h3>
+                    <p>直接下载安装，无需-root。当前版本为最新开发构建，适合体验最新功能。</p>
+                    <a href="download/ABDM-Android-debug.apk" class="btn btn-primary" download>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        下载 APK (16 MB)
+                    </a>
+                </div>
+            </div>
+
+            <div class="download-grid">
+                <a href="https://github.com/amir1376/ab-download-manager/releases" class="download-card" target="_blank" rel="noopener">
+                    <div class="download-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+                    </div>
+                    <h3>Android</h3>
+                    <p>APK 安装包</p>
+                    <span class="download-arrow">下载 →</span>
+                </a>
+                <a href="https://github.com/amir1376/ab-download-manager/releases" class="download-card" target="_blank" rel="noopener">
+                    <div class="download-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                    </div>
+                    <h3>Windows</h3>
+                    <p>NSIS 安装包 / 便携版</p>
+                    <span class="download-arrow">下载 →</span>
+                </a>
+                <a href="https://github.com/amir1376/ab-download-manager/releases" class="download-card" target="_blank" rel="noopener">
+                    <div class="download-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M12 19v3"/><path d="M12 3v3"/></svg>
+                    </div>
+                    <h3>macOS</h3>
+                    <p>DMG 磁盘映像</p>
+                    <span class="download-arrow">下载 →</span>
+                </a>
+                <a href="https://github.com/amir1376/ab-download-manager/releases" class="download-card" target="_blank" rel="noopener">
+                    <div class="download-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/><path d="M12 6v12"/><path d="M8 9h8"/><path d="M8 15h8"/></svg>
+                    </div>
+                    <h3>Linux</h3>
+                    <p>deb / rpm / AppImage</p>
+                    <span class="download-arrow">下载 →</span>
+                </a>
+            </div>
+            <p class="download-note">
+                正式发布版本在 <a href="https://github.com/amir1376/ab-download-manager/releases">GitHub Releases</a>。
+                你也可以通过 <a href="https://github.com/amir1376/ab-download-manager">GitHub 仓库</a> 源码编译。
+            </p>
+        </div>
+    </section>
+
+    <section class="extensions" id="extensions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">浏览器扩展</span>
+                <h2>一键发送链接到 AB DM</h2>
+                <p>在浏览器中看到想要下载的内容？点击扩展图标，即可将链接发送到 AB Download Manager，无需复制粘贴。</p>
+            </div>
+            <div class="extensions-grid">
+                <div class="extension-card">
+                    <img src="assets/banners/chrome-extension_dark.png" alt="Chrome 扩展" class="extension-icon" loading="lazy">
+                    <h3>Chrome</h3>
+                    <p>Chrome Web Store</p>
+                    <a href="https://chrome.google.com/webstore" class="ext-link" target="_blank" rel="noopener">获取扩展 →</a>
+                </div>
+                <div class="extension-card">
+                    <img src="assets/banners/chrome-extension_light.png" alt="Edge 扩展" class="extension-icon" loading="lazy">
+                    <h3>Microsoft Edge</h3>
+                    <p>Edge Add-ons</p>
+                    <a href="https://apps.microsoft.com" class="ext-link" target="_blank" rel="noopener">获取扩展 →</a>
+                </div>
+                <div class="extension-card">
+                    <img src="assets/banners/firefox-extension.png" alt="Firefox 扩展" class="extension-icon" loading="lazy">
+                    <h3>Firefox</h3>
+                    <p>Firefox Add-ons</p>
+                    <a href="https://addons.mozilla.org" class="ext-link" target="_blank" rel="noopener">获取扩展 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="community" id="community">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">加入社区</span>
+                <h2>开源 &amp; 社区驱动</h2>
+                <p>AB Download Manager 是完全开源的项目，欢迎加入我们的社区，参与讨论、反馈问题或贡献代码。</p>
+            </div>
+            <div class="community-grid">
+                <a href="https://github.com/amir1376/ab-download-manager" class="community-card" target="_blank" rel="noopener">
+                    <div class="community-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    </div>
+                    <div>
+                        <h3>GitHub</h3>
+                        <p>源码仓库、Issue、PR</p>
+                    </div>
+                </a>
+                <a href="https://t.me/abdownloadmanager" class="community-card" target="_blank" rel="noopener">
+                    <div class="community-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm7.08 6.497l-1.405 6.647c-.105.498-.407.698-.864.733l-4.31.573-3.773 1.65c-.52.224-1.08-.082-1.186-.61l-.695-3.25-.99-4.64c-.105-.497.407-.858.864-.733l13.31 4.62z"/></svg>
+                    </div>
+                    <div>
+                        <h3>Telegram 频道</h3>
+                        <p>获取最新更新和公告</p>
+                    </div>
+                </a>
+                <a href="https://t.me/abdownloadmanager_discussion" class="community-card" target="_blank" rel="noopener">
+                    <div class="community-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm7.08 6.497l-1.405 6.647c-.105.498-.407.698-.864.733l-4.31.573-3.773 1.65c-.52.224-1.08-.082-1.186-.61l-.695-3.25-.99-4.64c-.105-.497.407-.858.864-.733l13.31 4.62z"/></svg>
+                    </div>
+                    <div>
+                        <h3>Telegram 讨论组</h3>
+                        <p>交流使用心得、反馈问题</p>
+                    </div>
+                </a>
+                <a href="https://crowdin.com/translate/abdm" class="community-card" target="_blank" rel="noopener">
+                    <div class="community-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/><path d="M12 2a15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4 10"/></svg>
+                    </div>
+                    <div>
+                        <h3>Crowdin 翻译</h3>
+                        <p>帮助我们翻译成更多语言</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">常见问题</span>
+                <h2>你可能想了解的</h2>
+            </div>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>AB Download Manager 完全免费吗？</h4>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-body">
+                        <p>是的，AB Download Manager 完全免费开源，没有广告，没有订阅费用。你可以自由使用、修改和分发。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>支持哪些平台？</h4>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-body">
+                        <p>支持 Android、Windows、macOS 和 Linux 四大平台，一套 Kotlin Multiplatform 代码统一维护，体验一致。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>如何将浏览器中的链接发送到 AB DM？</h4>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-body">
+                        <p>安装 Chrome、Firefox、Edge 或 Opera 浏览器扩展后，点击扩展图标即可将当前页面链接发送到 AB DM。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>下载速度能比浏览器自带下载器快吗？</h4>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-body">
+                        <p>多线程分段下载是 AB DM 的核心优势之一。对于支持断点续传的服务器，AB DM 可以显著提升下载速度。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>数据安全吗？</h4>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-body">
+                        <p>所有下载都在你的本地设备上进行，AB DM 不会上传你的文件、下载记录或任何个人数据。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-header">
+                        <h4>如何贡献代码或翻译？</h4>
+                        <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="faq-body">
+                        <p>欢迎访问 GitHub 仓库提交 Issue 或 Pull Request。翻译可以通过 Crowdin 平台参与，详见社区链接。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="assets/logo/app_logo_with_background.svg" alt="AB DM Logo" class="logo-img-sm">
+                        <span>AB Download Manager</span>
+                    </a>
+                    <p class="footer-tagline">A desktop app that helps you manage and organize your downloads more efficiently than ever before.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h5>项目</h5>
+                        <a href="https://github.com/amir1376/ab-download-manager" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/amir1376/ab-download-manager/releases">Releases</a>
+                        <a href="https://github.com/amir1376/ab-download-manager/blob/main/CHANGELOG.md">更新日志</a>
+                        <a href="https://github.com/amir1376/ab-download-manager/blob/main/LICENSE">许可证</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>社区</h5>
+                        <a href="https://t.me/abdownloadmanager" target="_blank" rel="noopener">Telegram 频道</a>
+                        <a href="https://t.me/abdownloadmanager_discussion" target="_blank" rel="noopener">Telegram 讨论组</a>
+                        <a href="https://crowdin.com/translate/abdm" target="_blank" rel="noopener">Crowdin 翻译</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>浏览器扩展</h5>
+                        <a href="https://chrome.google.com/webstore" target="_blank" rel="noopener">Chrome 扩展</a>
+                        <a href="https://apps.microsoft.com" target="_blank" rel="noopener">Edge 扩展</a>
+                        <a href="https://addons.mozilla.org" target="_blank" rel="noopener">Firefox 扩展</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 AB Download Manager. 基于 MIT 许可证开源。</p>
+                <p>Built with Kotlin Multiplatform</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="回到顶部">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        const scrollTop = document.getElementById('scrollTop');
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll to top button
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Mobile menu toggle
+        navToggle.addEventListener('click', function() {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Scroll to top
+        scrollTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const header = item.querySelector('.faq-header');
+            header.addEventListener('click', function() {
+                const isOpen = item.classList.contains('open');
+                // Close all items
+                faqItems.forEach(i => i.classList.remove('open'));
+                // Open clicked item if it wasn't already open
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

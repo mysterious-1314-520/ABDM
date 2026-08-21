@@ -9,3 +9,6 @@ local.properties
 
 # Ignore android keystores
 *.jks
+
+# Ignore built APK artifacts in the website download dir
+website/download/

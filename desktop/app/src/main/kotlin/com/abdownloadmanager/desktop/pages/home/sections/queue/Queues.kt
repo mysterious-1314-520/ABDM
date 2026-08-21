@@ -210,9 +210,10 @@ private fun QueueFilterItem(
                 onDragDone = { isDraggingOnMe = false },
                 onItemsDropped = onItemsDroppedInQueue,
             )
+            .clip(myShapes.defaultRounded)
             .background(
                 if (isSelected) {
-                    myColors.onBackground / 0.05f
+                    myColors.selectedBackground
                 } else Color.Transparent
             )
             .ifThen(isDraggingOnMe) {

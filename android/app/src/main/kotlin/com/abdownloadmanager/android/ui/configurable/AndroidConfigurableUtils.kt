@@ -33,6 +33,7 @@ import com.abdownloadmanager.shared.ui.widget.Text
 import com.abdownloadmanager.shared.util.ui.WithContentAlpha
 import com.abdownloadmanager.shared.util.ui.icon.MyIcons
 import com.abdownloadmanager.shared.util.ui.theme.myTextSizes
+import com.abdownloadmanager.shared.util.ui.theme.mySpacings
 import com.abdownloadmanager.shared.util.ui.widget.MyIcon
 import ir.amirab.util.compose.modifiers.autoMirror
 import ir.amirab.util.ifThen
@@ -122,7 +123,7 @@ fun <T> TitleAndDescription(
                 modifier = Modifier.weight(1f, false)
             )
             if (cfg.description.rememberString().isNotBlank()) {
-                Spacer(Modifier.size(4.dp))
+                Spacer(Modifier.size(mySpacings.smallSpace))
                 Help(
                     Modifier.align(Alignment.Top),
                     cfg
@@ -131,7 +132,7 @@ fun <T> TitleAndDescription(
         }
         if (describe) {
             if (describeContent.isNotBlank()) {
-                Spacer(Modifier.size(4.dp))
+                Spacer(Modifier.size(mySpacings.smallSpace))
                 describeWrapper {
                     WithContentAlpha(0.75f) {
                         AnimatedContent(

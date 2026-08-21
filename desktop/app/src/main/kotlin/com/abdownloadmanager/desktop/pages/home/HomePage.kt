@@ -20,10 +20,10 @@ import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.awtTransferable
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -419,15 +419,9 @@ private fun ShowDeletePrompts(
         Column(
             Modifier
                 .clip(shape)
-                .border(2.dp, myColors.onBackground / 10, shape)
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            myColors.surface,
-                            myColors.background,
-                        )
-                    )
-                )
+                .shadow(8.dp, shape)
+                .border(1.dp, myColors.softBorderColor, shape)
+                .background(myColors.surface)
                 .padding(16.dp)
                 .width(IntrinsicSize.Max)
                 .widthIn(max = 260.dp)
@@ -538,15 +532,9 @@ private fun ShowConfirmPrompt(
         Column(
             Modifier
                 .clip(shape)
-                .border(2.dp, myColors.onBackground / 10, shape)
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            myColors.surface,
-                            myColors.background,
-                        )
-                    )
-                )
+                .shadow(8.dp, shape)
+                .border(1.dp, myColors.softBorderColor, shape)
+                .background(myColors.surface)
                 .padding(16.dp)
                 .width(IntrinsicSize.Max)
                 .widthIn(max = 260.dp)
@@ -596,15 +584,9 @@ private fun ShowDeleteCategoryPrompt(
         Column(
             Modifier
                 .clip(shape)
-                .border(2.dp, myColors.onBackground / 10, shape)
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            myColors.surface,
-                            myColors.background,
-                        )
-                    )
-                )
+                .shadow(8.dp, shape)
+                .border(1.dp, myColors.softBorderColor, shape)
+                .background(myColors.surface)
                 .padding(16.dp)
                 .width(IntrinsicSize.Max)
                 .widthIn(max = 260.dp)

@@ -54,7 +54,7 @@ fun CheckBox(
     size: Dp = 18.dp,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     uncheckedAlpha: Float = 0.25f,
-    shape: Shape = RoundedCornerShape(25)
+    shape: Shape = RoundedCornerShape(8.dp),
 ) {
     val isFocused by interactionSource.collectIsFocusedAsState()
     Box(
@@ -92,13 +92,13 @@ fun CheckBox(
             val m = Modifier
                 .fillMaxSize()
                 .alpha(animateFloatAsState(if (value) 1f else 0f).value)
-                .background(myColors.primaryGradient)
+                .background(myColors.primary)
             if (it) {
                 MyIcon(
                     MyIcons.check,
                     contentDescription = null,
                     modifier = m,
-                    tint = myColors.onPrimaryGradient,
+                    tint = myColors.onPrimary,
                 )
             } else {
                 Spacer(m)

@@ -76,7 +76,7 @@ private fun SideBarItem(icon: IconSource, name: String, isSelected: Boolean, onC
         Modifier
             .height(IntrinsicSize.Max)
             .ifThen(isSelected) {
-                background(myColors.onBackground / 0.05f)
+                background(myColors.selectedBackground)
             }
             .selectable(
                 selected = isSelected,

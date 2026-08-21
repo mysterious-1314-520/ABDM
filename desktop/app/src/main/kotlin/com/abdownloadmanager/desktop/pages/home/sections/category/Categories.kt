@@ -49,6 +49,7 @@ import com.abdownloadmanager.shared.ui.widget.DelayedTooltipPopup
 import com.abdownloadmanager.shared.util.category.Category
 import com.abdownloadmanager.shared.util.category.rememberIconPainter
 import com.abdownloadmanager.shared.util.ui.theme.mySpacings
+import com.abdownloadmanager.shared.util.ui.theme.myShapes
 import ir.amirab.util.compose.resources.myStringResource
 import ir.amirab.util.ifThen
 import sh.calvin.reorderable.ReorderableColumn
@@ -76,10 +77,13 @@ private fun ReorderableListItemScope.CategoryFilterItem(
                 onItemsDropped = onItemsDropped,
             )
             .hoverable(interactionSource)
+            .clip(myShapes.defaultRounded)
             .background(
-                if (isSelected) {
-                    myColors.onBackground / 0.05f
-                } else Color.Transparent
+                when {
+                    isSelected -> myColors.selectedBackground
+                    isHovered && !isDraggingOnMe -> myColors.hoverBackground
+                    else -> Color.Transparent
+                }
             )
             .ifThen(isDraggingOnMe) {
                 val infiniteTransition = rememberInfiniteTransition()
@@ -199,9 +203,10 @@ fun StatusFilterItem(
             Box(
                 Modifier
                     .height(IntrinsicSize.Max)
+                    .clip(myShapes.defaultRounded)
                     .background(
                         if (isSelected) {
-                            myColors.onBackground / 0.05f
+                            myColors.selectedBackground
                         } else Color.Transparent
                     )
                     .selectable(

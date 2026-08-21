@@ -6,14 +6,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.abdownloadmanager.shared.util.ui.myColors
+import com.abdownloadmanager.shared.util.ui.theme.mySpacings
 import com.abdownloadmanager.shared.util.div
 
 @Composable
 fun ActionContainer(
     modifier: Modifier,
     contentPadding: PaddingValues = PaddingValues(
-        horizontal = 16.dp,
-        vertical = 8.dp,
+        horizontal = mySpacings.largeSpace,
+        vertical = mySpacings.mediumSpace,
     ),
     content: @Composable () -> Unit,
 ) {

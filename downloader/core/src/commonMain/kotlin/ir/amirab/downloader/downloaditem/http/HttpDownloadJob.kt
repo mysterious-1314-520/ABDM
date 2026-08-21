@@ -180,6 +180,21 @@ class HttpDownloadJob(
                 onDownloadResumed()
             } catch (e: Exception) {
                 e.printStackIfNOtUsual()
+                // Auto-restart for server-side state changes:
+                // - ServerResumeSupportChangeException: CDN/proxy toggled resume support mid-download
+                // - FileChangedException: file size, ETag changed, or redirected to a webpage
+                // In both cases the partial download is invalid; reset and restart from scratch.
+                when (e) {
+                    is ServerResumeSupportChangeException,
+                    is FileChangedException -> {
+                        scope.launch {
+                            supportsConcurrent = null
+                            reset()
+                            resume()
+                        }
+                        return@launch
+                    }
+                }
                 val shouldStop = when {
                     ExceptionUtils.isNormalCancellation(e) -> true
                     e is DownloadValidationException -> e.isCritical()

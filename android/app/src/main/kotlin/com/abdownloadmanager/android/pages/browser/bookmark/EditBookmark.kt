@@ -91,7 +91,7 @@ fun EditBookmarkSheet(
                         imeAction = ImeAction.Next
                     ),
                     keyboardActions = KeyboardActions.Default,
-                    placeholder = "URL",
+                    placeholder = myStringResource(Res.string.url),
                 )
                 Spacer(modifier = Modifier.height(mySpacings.mediumSpace))
                 MyTextField(

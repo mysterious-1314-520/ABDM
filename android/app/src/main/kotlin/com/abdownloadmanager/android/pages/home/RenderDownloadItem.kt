@@ -10,8 +10,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment.Companion.Unbounded
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -333,12 +331,11 @@ private fun RenderProgressBar(
             myColors.errorGradient
         }
 
-        DownloadJobStatus.IDLE -> myColors.warningGradient
+        is DownloadJobStatus.IDLE -> myColors.warningGradient
         is DownloadJobStatus.Retrying -> myColors.errorGradient
-        DownloadJobStatus.Finished -> myColors.successGradient
         is DownloadJobStatus.PreparingFile -> myColors.infoGradient
-        DownloadJobStatus.Resuming,
-        DownloadJobStatus.Downloading,
+        is DownloadJobStatus.Resuming,
+        is DownloadJobStatus.Downloading,
             -> myColors.primaryGradient
     }
 
@@ -360,15 +357,7 @@ private fun RenderProgressBar(
                             tween(100, easing = LinearEasing)
                         ).value
                     )
-            ) {
-//                if (status is DownloadJobStatus.Downloading) {
-//                    JetFade(
-//                        Modifier
-//                            .fillMaxSize()
-//                            .padding(end = 1.dp)
-//                    )
-//                }
-            }
+            )
         }
         if (progress == null && status is DownloadJobStatus.IsActive) {
             val anim = rememberInfiniteTransition()
@@ -403,40 +392,5 @@ private fun RenderProgressBar(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun JetFade(modifier: Modifier) {
-    val color = myColors.onContrast / 0.80f
-    Box(
-        modifier,
-        contentAlignment = Alignment.CenterEnd,
-    ) {
-        Box(
-            Modifier
-                .blur(2.dp, edgeTreatment = Unbounded)
-                .aspectRatio(1f)
-                .clip(CircleShape)
-                .background(
-                    Brush.radialGradient(
-                        listOf(color, Color.Transparent)
-                    )
-                )
-        )
-        Box(
-            Modifier
-                .blur(1.dp, edgeTreatment = Unbounded)
-                .fillMaxHeight(0.6f)
-                .fillMaxWidth(0.4f)
-                .background(
-                    Brush.horizontalGradient(
-                        listOf(
-                            Color.Transparent,
-                            color,
-                        )
-                    )
-                )
-        )
     }
 }
